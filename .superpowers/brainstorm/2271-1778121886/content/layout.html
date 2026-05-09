@@ -1,0 +1,98 @@
+<h2>Which screen layout for the e-paper?</h2>
+<p class="subtitle">Real size: 250 × 122 px landscape, B/W. Mockups shown at 2× scale (500 × 244) for legibility. Think pocket glance — what do you want to see in 1 second?</p>
+
+<style>
+  .epd {
+    width: 500px;
+    height: 244px;
+    background: #f4f1e8;
+    color: #111;
+    border: 6px solid #2a2a2a;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    font-family: 'Inter', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 12px 18px;
+  }
+  .epd .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .epd hr { border: none; border-top: 2px solid #111; margin: 6px 0; }
+  .epd .small { font-size: 12px; }
+  .epd .tiny { font-size: 11px; opacity: 0.8; }
+  .epd .huge { font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+  .epd .big { font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .epd .med { font-size: 16px; font-weight: 600; }
+  .epd .ul li { padding: 2px 0; }
+  .epd ul { list-style: none; padding: 0; margin: 0; }
+  .epd .sep { border-bottom: 1px dashed #888; margin: 4px 0; }
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+</style>
+
+<div class="opt-grid">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)" style="padding:0;background:transparent;border:none">
+    <div class="letter" style="margin-bottom:6px">A</div>
+    <div class="epd">
+      <div class="row small"><span>WED 10:42 AM</span><span>NEXT</span></div>
+      <hr/>
+      <div class="huge">Take meds</div>
+      <div class="big" style="margin-top:6px">11:00 AM · in 18m</div>
+      <div class="tiny" style="position:absolute;bottom:10px;left:18px;right:18px">+ 3 more today · standup 1:00 · trash 6:00 · lights 9:00</div>
+    </div>
+    <div class="content" style="margin-top:8px"><h3>A — Big "Next"</h3><p>One huge title, time, countdown. Tiny footer hints at the rest.</p></div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)" style="padding:0;background:transparent;border:none">
+    <div class="letter" style="margin-bottom:6px">B</div>
+    <div class="epd">
+      <div class="row small"><span>WED 10:42 AM</span><span>UPCOMING</span></div>
+      <hr/>
+      <ul class="med">
+        <li class="row"><span>11:00&nbsp;&nbsp;Take meds</span><span class="tiny">18m</span></li>
+        <li class="row"><span>13:00&nbsp;&nbsp;Standup</span><span class="tiny">2h</span></li>
+        <li class="row"><span>18:00&nbsp;&nbsp;Trash out</span><span class="tiny">7h</span></li>
+        <li class="row"><span>21:00&nbsp;&nbsp;Lights off</span><span class="tiny">10h</span></li>
+      </ul>
+    </div>
+    <div class="content" style="margin-top:8px"><h3>B — List</h3><p>4–5 upcoming items, equal weight. No "hero" item.</p></div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)" style="padding:0;background:transparent;border:none">
+    <div class="letter" style="margin-bottom:6px">C</div>
+    <div class="epd">
+      <div class="row small"><span>WED 10:42 AM</span><span>NEXT &amp; AFTER</span></div>
+      <hr/>
+      <div class="big">11:00 · Take meds</div>
+      <div class="tiny" style="margin-top:2px">in 18 minutes</div>
+      <div class="sep"></div>
+      <ul class="small">
+        <li class="row"><span>13:00&nbsp;&nbsp;Standup</span><span class="tiny">in 2h</span></li>
+        <li class="row"><span>18:00&nbsp;&nbsp;Trash out</span><span class="tiny">in 7h</span></li>
+        <li class="row"><span>21:00&nbsp;&nbsp;Lights off</span><span class="tiny">in 10h</span></li>
+      </ul>
+    </div>
+    <div class="content" style="margin-top:8px"><h3>C — Hybrid (recommended)</h3><p>"Next" emphasized on top, then 3 smaller follow-ups. Best of both.</p></div>
+  </div>
+
+  <div class="option" data-choice="d" onclick="toggleSelect(this)" style="padding:0;background:transparent;border:none">
+    <div class="letter" style="margin-bottom:6px">D</div>
+    <div class="epd">
+      <div class="row small"><span>WED 10:42</span><span>NOW · SOON · LATER</span></div>
+      <hr/>
+      <div class="row" style="gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <div class="tiny">NOW (≤30m)</div>
+          <div class="med">Take meds 11:00</div>
+        </div>
+        <div style="flex:1;border-left:1px solid #888;padding-left:10px">
+          <div class="tiny">SOON (today)</div>
+          <div class="small">Standup 13:00<br/>Trash 18:00<br/>Lights 21:00</div>
+        </div>
+      </div>
+      <div class="tiny" style="position:absolute;bottom:10px;left:18px">LATER · 5 items this week</div>
+    </div>
+    <div class="content" style="margin-top:8px"><h3>D — Time bands</h3><p>Two columns: imminent vs today. Footer summarizes the week.</p></div>
+  </div>
+
+</div>

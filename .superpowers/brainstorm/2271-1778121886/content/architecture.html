@@ -1,0 +1,67 @@
+<h2>System Architecture</h2>
+<p class="subtitle">Three actors (iPhone, ESP32, Server) and four channels.</p>
+
+<style>
+  .diagram { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 12px 0; }
+  .actors { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start; }
+  .actor { border: 2px solid #2a2a2a; border-radius: 10px; padding: 14px; background: #fafafa; }
+  .actor h3 { margin: 0 0 8px 0; font-size: 16px; }
+  .actor ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+  .channels { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 14px; }
+  .ch { border-left: 4px solid #555; padding: 10px 14px; background: #f6f6f6; border-radius: 4px; }
+  .ch b { display: block; font-size: 13px; color: #1a4f8a; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .ch span.usb { color: #c5870b; }
+  .ch span.ble { color: #6b3fa0; }
+  .ch span.wifi { color: #1a8a4f; }
+  .ch span.wan { color: #555; }
+  .legend { margin-top: 8px; font-size: 12px; color: #666; }
+  .arrow { font-family: monospace; font-weight: 700; }
+</style>
+
+<div class="diagram">
+  <div class="actors">
+    <div class="actor">
+      <h3>📱 iPhone</h3>
+      <ul>
+        <li>Browses web UI (Safari) to add/edit reminders</li>
+        <li>Generic BLE app (e.g., nRF Connect) writes WiFi creds + token</li>
+        <li>Optional: shares Personal Hotspot when away from home</li>
+      </ul>
+    </div>
+    <div class="actor">
+      <h3>⚡ ESP32 (CrowPanel)</h3>
+      <ul>
+        <li>Deep sleep → wake on button or RTC</li>
+        <li>If USB: stay awake, poll every 60s</li>
+        <li>If battery: poll on wake/scheduled boundaries</li>
+        <li>NVS: WiFi creds, bearer token, cached reminders, pending Done/Snooze queue</li>
+      </ul>
+    </div>
+    <div class="actor">
+      <h3>🖥️ Server (Pi/laptop)</h3>
+      <ul>
+        <li>FastAPI + SQLite</li>
+        <li>Stores RRULE-based reminders</li>
+        <li>Expands recurrences → instances</li>
+        <li>Serves Web UI + JSON API</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="channels">
+    <div class="ch"><b><span class="ble">①  BLE GATT  ·  iPhone ↔ ESP32</span></b>
+      Provisioning only. Custom GATT service: write SSID, password, server URL, bearer token; read status. Long-press Boot enters provisioning mode.
+    </div>
+    <div class="ch"><b><span class="wifi">②  HTTPS/JSON  ·  ESP32 ↔ Server</span></b>
+      Pull-based. <code>GET /api/v1/reminders?since=&lt;etag&gt;</code> returns next-N expanded instances + ETag. <code>POST /api/v1/actions</code> flushes Done/Snooze queue. <code>Authorization: Bearer &lt;token&gt;</code>.
+    </div>
+    <div class="ch"><b><span class="wan">③  HTTP(S)  ·  iPhone Safari ↔ Server</span></b>
+      Web UI for human-friendly add/edit/list/delete. Same REST API under the hood.
+    </div>
+    <div class="ch"><b><span class="usb">④  Hotspot fallback  ·  iPhone ↔ ESP32</span></b>
+      When away from home WiFi, iPhone Personal Hotspot SSID can be a stored alternate network. Device tries home SSID first, hotspot second. Server still needs to be reachable (LAN or Tailscale or eventual cloud move).
+    </div>
+  </div>
+
+  <p class="legend">Solid borders = devices; channels are labeled ①–④. ESP32 only ever talks BLE for setup and HTTPS to the server; never directly to the iPhone over WiFi (the iPhone is just a hotspot).</p>
+</div>
